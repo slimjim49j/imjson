@@ -2,7 +2,9 @@
 
 A quick immediate mode json proof of concept inspired by [Tsoding's Jim Library](https://github.com/tsoding/jim)
 
-This uses [Zmij](https://github.com/vitaut/zmij) for floating point serialization.
+This uses:
+- [YY](https://github.com/ibireme/c_numconv_benchmark/blob/master/src/itoa/itoa_yy.c) for integer serialization
+- [Zmij](https://github.com/vitaut/zmij) for floating point serialization.
 
 This doesn't support formatting, and could use better guardrails (or a better API) around accidentally writing kv pairs into arrays,
 or accidentally writing array values into objects.

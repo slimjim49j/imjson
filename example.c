@@ -20,6 +20,7 @@ main()
    IJ_Null(C, "");
    IJ_Bool(C, "", true);
   }
+  IJ_Num(C, "big", UINT64_MAX);
  }
  printf(Buf);
 

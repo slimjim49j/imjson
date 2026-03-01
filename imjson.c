@@ -2,6 +2,10 @@
 #include <stdint.h>
 #include <string.h>
 #include <stdbool.h>
+#if __has_include("itoa_yy.c")
+#include "itoa_yy.c"
+#define IJ_YY 1
+#endif
 #if __has_include("zmij.c")
 #include "zmij.c"
 #define IJ_ZMIJ 1
@@ -37,6 +41,7 @@ IJ_StrFromDbl(ij_ctx *C, double N)
  }
 #else
 // todo use printf or dtoa or something
+#error No dtoa impl found
 #endif
 }
 
@@ -52,12 +57,22 @@ IJ_StrFromFlt(ij_ctx *C, float N)
  }
 #else
 // todo use printf or dtoa or something
+#error No dtoa impl found
 #endif
 }
 
 static void
 IJ_StrFromU64(ij_ctx *C, size_t N)
 {
+#if IJ_YY
+if (C->Ln >= 20)
+{
+ size_t WriteLn = itoa_u64_yy(N, C->P) - C->P;
+ C->P += WriteLn;
+ C->Ln -= WriteLn;
+}
+
+#else
  enum { BufLen = 32 };
  char Buf[BufLen] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0x30};
  char Digits = 0;
@@ -73,6 +88,7 @@ IJ_StrFromU64(ij_ctx *C, size_t N)
   C->P += Digits;
   C->Ln -= Digits;
  }
+#endif
 }
 
 static void
